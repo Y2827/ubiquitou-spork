@@ -1,5 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib prefix="c" uri="https://jakarta.ee/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ page import="com.test.dl.model.User" %>
 <nav class="navbar">
     <div class="brand">&#x1F52C; 实验室设备管理</div>

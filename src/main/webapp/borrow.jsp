@@ -1,6 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="s" uri="/struts-tags" %>
-<%@ taglib prefix="c" uri="https://jakarta.ee/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -22,18 +22,18 @@
             <div class="card" style="background:#f8f9fa;border:1px solid #e9ecef;">
                 <h3 style="margin-top:0;color:#2a5298;">设备信息</h3>
                 <table>
-                    <tr><th style="width:140px;">设备编号</th><td><s:property value="device.deviceCode"/></td></tr>
-                    <tr><th>设备名称</th><td><s:property value="device.deviceName"/></td></tr>
-                    <tr><th>型号</th><td><s:property value="device.model"/></td></tr>
-                    <tr><th>类别</th><td><s:property value="device.category"/></td></tr>
-                    <tr><th>存放位置</th><td><s:property value="device.location"/></td></tr>
-                    <tr><th>库存</th><td><s:property value="device.totalNum"/> / 可用 <s:property value="device.availableNum"/></td></tr>
-                    <tr><th>描述</th><td><s:property value="device.description"/></td></tr>
+                    <tr><th style="width:140px;">设备编号</th><td>${device.deviceCode}</td></tr>
+                    <tr><th>设备名称</th><td>${device.deviceName}</td></tr>
+                    <tr><th>型号</th><td>${device.model}</td></tr>
+                    <tr><th>类别</th><td>${device.category}</td></tr>
+                    <tr><th>存放位置</th><td>${device.location}</td></tr>
+                    <tr><th>库存</th><td>${device.totalNum} / 可用 ${device.availableNum}</td></tr>
+                    <tr><th>描述</th><td>${device.description}</td></tr>
                 </table>
             </div>
 
             <s:form action="confirmBorrowDevice" namespace="/device" method="post" theme="simple">
-                <s:hidden name="id" value="%{device.id}"/>
+                <input type="hidden" name="id" value="${device.id}"/>
                 <div class="form-group">
                     <label>借用天数</label>
                     <select name="days">

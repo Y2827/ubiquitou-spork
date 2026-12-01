@@ -1,6 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="s" uri="/struts-tags" %>
-<%@ taglib prefix="c" uri="https://jakarta.ee/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -23,11 +23,11 @@
         <s:form action="loginLogin" namespace="/login" method="post" theme="simple">
             <div class="form-group">
                 <label>用户名</label>
-                <s:textfield name="model.username" class="form-control" placeholder="请输入用户名" />
+                <s:textfield name="username" class="form-control" placeholder="请输入用户名" />
             </div>
             <div class="form-group">
                 <label>密码</label>
-                <s:password name="model.password" class="form-control" placeholder="请输入密码" />
+                <s:password name="password" class="form-control" placeholder="请输入密码" />
             </div>
             <s:submit value="登录" class="btn" style="width:100%;padding:10px;font-size:16px;margin-top:8px;"/>
         </s:form>
@@ -38,19 +38,19 @@
         <s:form action="loginRegister" namespace="/login" method="post" theme="simple">
             <div class="form-group">
                 <label>用户名</label>
-                <s:textfield name="model.username" placeholder="自定义登录名" />
+                <s:textfield name="username" placeholder="自定义登录名" />
             </div>
             <div class="form-group">
                 <label>密码</label>
-                <s:textfield name="model.password" placeholder="至少 6 位" />
+                <s:textfield name="password" placeholder="至少 6 位" />
             </div>
             <div class="form-group">
                 <label>真实姓名</label>
-                <s:textfield name="model.realName" placeholder="你的姓名" />
+                <s:textfield name="realName" placeholder="你的姓名" />
             </div>
             <div class="form-group">
                 <label>学号</label>
-                <s:textfield name="model.studentNo" placeholder="你的学号" />
+                <s:textfield name="studentNo" placeholder="你的学号" />
             </div>
             <s:submit value="注册" class="btn btn-success" style="width:100%;padding:10px;font-size:16px;"/>
         </s:form>

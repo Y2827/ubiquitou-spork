@@ -1,6 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="s" uri="/struts-tags" %>
-<%@ taglib prefix="c" uri="https://jakarta.ee/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -79,37 +79,37 @@
 
     <s:if test="device != null">
         <div class="card">
-            <h2><s:if test="device.id == null">新增设备</s:if><s:else>编辑设备</s:else></h2>
+            <h2><c:choose><c:when test="${empty device.id}">新增设备</c:when><c:otherwise>编辑设备</c:otherwise></c:choose></h2>
             <s:form action="saveDeviceAdmin" namespace="/admin" method="post" theme="simple">
-                <s:hidden name="device.id" value="%{device.id}"/>
+                <input type="hidden" name="id" value="${device.id}"/>
                 <table style="width:100%;max-width:720px;">
                     <tr>
                         <td width="130px"><label>设备编号</label></td>
-                        <td><s:textfield name="device.deviceCode" value="%{device.deviceCode}" placeholder="如 DEV-007"/></td>
+                        <td><input type="text" name="deviceCode" value="${device.deviceCode}" placeholder="如 DEV-007"/></td>
                     </tr>
                     <tr>
                         <td><label>设备名称</label></td>
-                        <td><s:textfield name="device.deviceName" value="%{device.deviceName}" placeholder="必填"/></td>
+                        <td><input type="text" name="deviceName" value="${device.deviceName}" placeholder="必填"/></td>
                     </tr>
                     <tr>
                         <td><label>类别</label></td>
-                        <td><s:textfield name="device.category" value="%{device.category}" placeholder="如 电子仪器"/></td>
+                        <td><input type="text" name="category" value="${device.category}" placeholder="如 电子仪器"/></td>
                     </tr>
                     <tr>
                         <td><label>型号</label></td>
-                        <td><s:textfield name="device.model" value="%{device.model}"/></td>
+                        <td><input type="text" name="model" value="${device.model}"/></td>
                     </tr>
                     <tr>
                         <td><label>存放位置</label></td>
-                        <td><s:textfield name="device.location" value="%{device.location}" placeholder="如 A301"/></td>
+                        <td><input type="text" name="location" value="${device.location}" placeholder="如 A301"/></td>
                     </tr>
                     <tr>
                         <td><label>库存数量</label></td>
-                        <td><s:textfield name="device.totalNum" value="%{device.totalNum}"/></td>
+                        <td><input type="text" name="totalNum" value="${device.totalNum}"/></td>
                     </tr>
                     <tr>
                         <td><label>描述</label></td>
-                        <td><s:textarea name="device.description" value="%{device.description}" rows="3"/></td>
+                        <td><textarea name="description" rows="3">${device.description}</textarea></td>
                     </tr>
                     <tr>
                         <td colspan="2">

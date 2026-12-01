@@ -31,6 +31,14 @@ public class AdminAction extends ActionSupport {
     private Integer days;
     private String  keyword;
 
+    private String  deviceCode;
+    private String  deviceName;
+    private String  category;
+    private String  model;
+    private String  location;
+    private Integer totalNum;
+    private String  description;
+
     public boolean checkAdmin() {
         HttpSession session = ServletActionContext.getRequest().getSession(false);
         if (session == null) return false;
@@ -66,13 +74,31 @@ public class AdminAction extends ActionSupport {
 
     public String saveDevice() {
         if (!checkAdmin()) return "login";
-        if (device == null) { addActionError("设备信息不能为空"); return INPUT; }
-        if (device.getId() == null) {
-            boolean ok = deviceService.add(device);
+        if (deviceName == null || deviceName.trim().isEmpty()) {
+            addActionError("设备名称不能为空");
+            return INPUT;
+        }
+        Device d = new Device();
+        d.setId(id);
+        d.setDeviceCode(deviceCode);
+        d.setDeviceName(deviceName.trim());
+        d.setCategory(category);
+        d.setModel(model);
+        d.setLocation(location);
+        d.setTotalNum(totalNum == null ? 0 : totalNum);
+        d.setDescription(description);
+        device = d;
+
+        if (d.getId() == null) {
+            boolean ok = deviceService.add(d);
             if (ok) addActionMessage("新增设备成功");
             else { addActionError("新增设备失败"); return INPUT; }
         } else {
-            boolean ok = deviceService.update(device);
+            Device old = deviceService.findById(d.getId());
+            if (old == null) { addActionError("设备不存在"); return INPUT; }
+            d.setBorrowNum(old.getBorrowNum());
+            d.setStatus(old.getStatus());
+            boolean ok = deviceService.update(d);
             if (ok) addActionMessage("更新设备成功");
             else { addActionError("更新设备失败"); return INPUT; }
         }
@@ -130,4 +156,18 @@ public class AdminAction extends ActionSupport {
     public void setDays(Integer days) { this.days = days; }
     public String getKeyword() { return keyword; }
     public void setKeyword(String keyword) { this.keyword = keyword; }
+    public String getDeviceCode() { return deviceCode; }
+    public void setDeviceCode(String deviceCode) { this.deviceCode = deviceCode; }
+    public String getDeviceName() { return deviceName; }
+    public void setDeviceName(String deviceName) { this.deviceName = deviceName; }
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
+    public String getModel() { return model; }
+    public void setModel(String model) { this.model = model; }
+    public String getLocation() { return location; }
+    public void setLocation(String location) { this.location = location; }
+    public Integer getTotalNum() { return totalNum; }
+    public void setTotalNum(Integer totalNum) { this.totalNum = totalNum; }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
 }

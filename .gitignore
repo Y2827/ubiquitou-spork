@@ -41,3 +41,7 @@ logs/
 ### Tomcat / JSP Compile ###
 work/
 tmp/
+
+### AI Tools ###
+.proxyai/
+PROXYAI.md
